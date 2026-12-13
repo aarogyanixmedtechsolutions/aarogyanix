@@ -34,7 +34,7 @@ export function ProductCatalogClient() {
 
   return (
     <div>
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap gap-2">
             <button
@@ -49,53 +49,72 @@ export function ProductCatalogClient() {
                   : "bg-slate-100 text-slate-700 hover:bg-slate-200"
               }`}
             >
-              All Departments ({PRODUCTS.length})
+              All Models ({PRODUCTS.length})
             </button>
-            {DEPARTMENTS.map((dept) => (
-              <button
-                key={dept.id}
-                type="button"
-                onClick={() => {
-                  setSelectedDept(dept.id);
-                  setSelectedCategory("all");
-                }}
-                className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
-                  selectedDept === dept.id
-                    ? "bg-[#000066] text-white"
-                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-                }`}
-              >
-                {dept.shortName}
-              </button>
-            ))}
+            {DEPARTMENTS.map((dept) => {
+              const count = PRODUCTS.filter((p) => p.department === dept.id).length;
+              return (
+                <button
+                  key={dept.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedDept(dept.id);
+                    setSelectedCategory("all");
+                  }}
+                  className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                    selectedDept === dept.id
+                      ? "bg-[#000066] text-white"
+                      : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  }`}
+                >
+                  {dept.shortName} ({count})
+                </button>
+              );
+            })}
           </div>
 
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <select
-              value={selectedCategory}
-              onChange={(e) => setSelectedCategory(e.target.value)}
-              aria-label="Filter by equipment category"
-              className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-800 focus:border-[#000066] focus:outline-none"
+          <div className="relative">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search model (e.g. V8, S5, AX-900, B8)..."
+              className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#000066] focus:outline-none sm:w-72"
+            />
+          </div>
+        </div>
+
+        {/* Category Pills for VisionMedinst / Comen-style quick drilldown */}
+        <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3">
+          <span className="font-mono text-[11px] uppercase tracking-wider text-slate-400 mr-1">
+            Category:
+          </span>
+          <button
+            type="button"
+            onClick={() => setSelectedCategory("all")}
+            className={`rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
+              selectedCategory === "all"
+                ? "bg-[#FF6600] text-white"
+                : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+            }`}
+          >
+            All
+          </button>
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setSelectedCategory(cat)}
+              className={`rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                selectedCategory === cat
+                  ? "bg-[#FF6600] text-white"
+                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+              }`}
             >
-              <option value="all">All Categories</option>
-              {categories.map((cat) => (
-                <option key={cat} value={cat}>
-                  {cat}
-                </option>
-              ))}
-            </select>
-
-            <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search model (e.g. V8, AX-900, BQ80)..."
-                className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-xs text-slate-900 placeholder:text-slate-400 focus:border-[#000066] focus:outline-none sm:w-64"
-              />
-            </div>
-          </div>
+              {cat}
+            </button>
+          ))}
         </div>
       </div>
 

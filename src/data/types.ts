@@ -13,6 +13,11 @@ export interface Department {
   groups: string[];
 }
 
+export interface ProductFeature {
+  title: string;
+  detail: string;
+}
+
 export interface ProductItem {
   id: string;
   slug: string;
@@ -23,8 +28,8 @@ export interface ProductItem {
   tagline: string;
   image: string;
   featured?: boolean;
-  sources: string[];
   keyMetrics: { label: string; value: string }[];
+  features?: ProductFeature[];
   specifications: Record<string, string>;
   certifications?: string[];
   discrepancies?: string[];

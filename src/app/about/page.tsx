@@ -1,6 +1,5 @@
 import React from "react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { TrustCtaSection } from "@/components/home/TrustCtaSection";
 import { ShieldCheck, Award, Activity } from "lucide-react";
 
 export const metadata = {
@@ -59,7 +58,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-      <TrustCtaSection />
     </div>
   );
 }

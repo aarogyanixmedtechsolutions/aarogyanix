@@ -1,6 +1,5 @@
 import React from "react";
 import { EcosystemSection } from "@/components/home/EcosystemSection";
-import { TrustCtaSection } from "@/components/home/TrustCtaSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CheckCircle2 } from "lucide-react";
 
@@ -76,7 +75,6 @@ export default function SolutionsPage() {
       </section>
 
       <EcosystemSection />
-      <TrustCtaSection />
     </div>
   );
 }

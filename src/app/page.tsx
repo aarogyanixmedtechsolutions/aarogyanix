@@ -5,7 +5,6 @@ import { CinematicSpotlight } from "@/components/home/CinematicSpotlight";
 import { DepartmentShowcase } from "@/components/home/DepartmentShowcase";
 import { FeaturedEquipment } from "@/components/home/FeaturedEquipment";
 import { EcosystemSection } from "@/components/home/EcosystemSection";
-import { TrustCtaSection } from "@/components/home/TrustCtaSection";
 
 export default function HomePage() {
   return (
@@ -16,7 +15,6 @@ export default function HomePage() {
       <DepartmentShowcase />
       <FeaturedEquipment />
       <EcosystemSection />
-      <TrustCtaSection />
     </>
   );
 }

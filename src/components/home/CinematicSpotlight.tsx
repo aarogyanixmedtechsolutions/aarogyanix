@@ -146,14 +146,14 @@ export function CinematicSpotlight() {
               className="relative flex h-[340px] w-full max-w-md flex-col items-center justify-center rounded-3xl border border-white/20 bg-white p-6 shadow-[0_32px_90px_rgba(0,212,255,0.2)] will-change-transform lg:h-[440px]"
             >
               <Link
-                href="/products/v8-v5-v2-v3"
+                href="/products/v8"
                 className="absolute right-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-[#000066] px-3.5 py-1.5 font-mono text-xs font-medium text-white shadow-lg hover:bg-[#000088]"
               >
                 Full Specs
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
               <Image
-                src="/images/products/v8-v5-v2-v3.webp"
+                src="/images/models/v8.webp"
                 alt="COMEN V8 ICU Ventilator"
                 width={500}
                 height={460}
