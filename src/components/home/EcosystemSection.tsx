@@ -3,7 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import { Cpu, Network, MonitorSmartphone, Server } from "lucide-react";
-import { gsap } from "@/lib/gsap";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const NODES = [
@@ -40,18 +40,20 @@ export function EcosystemSection() {
     if (prefersReducedMotion || !sectionRef.current) return;
 
     const ctx = gsap.context(() => {
-      gsap.from(".eco-node", {
-        y: 28,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.1,
-        ease: "power2.out",
-        clearProps: "transform",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 75%",
-          once: true,
-        },
+      const nodes = gsap.utils.toArray<HTMLElement>(".eco-node", sectionRef.current);
+      gsap.set(nodes, { y: 28, opacity: 0 });
+      ScrollTrigger.batch(nodes, {
+        start: "top 88%",
+        once: true,
+        onEnter: (batch) =>
+          gsap.to(batch, {
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            stagger: 0.1,
+            ease: "power2.out",
+            clearProps: "transform",
+          }),
       });
 
       if (bannerRef.current) {

@@ -43,6 +43,51 @@ export function DepartmentShowcase() {
       });
     });
 
+    mm.add("(max-width: 1023px)", () => {
+      const cards = gsap.utils.toArray<HTMLElement>(
+        ".mobile-dept-card",
+        trackRef.current
+      );
+      cards.forEach((card) => {
+        gsap.fromTo(
+          card,
+          { y: 36, opacity: 0, scale: 0.96 },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.65,
+            ease: "power3.out",
+            clearProps: "transform",
+            scrollTrigger: {
+              trigger: card,
+              start: "top 86%",
+              once: true,
+            },
+          }
+        );
+
+        const img = card.querySelector(".mobile-dept-img");
+        if (img) {
+          gsap.fromTo(
+            img,
+            { scale: 0.88, y: 12 },
+            {
+              scale: 1.03,
+              y: -8,
+              ease: "none",
+              scrollTrigger: {
+                trigger: card,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: true,
+              },
+            }
+          );
+        }
+      });
+    });
+
     return () => mm.revert();
   }, []);
 
@@ -161,20 +206,20 @@ export function DepartmentShowcase() {
             </div>
           </div>
 
-          {/* Mobile Clean Stacked Cards */}
+          {/* Mobile Animated Stacked Cards */}
           <div className="mt-10 grid grid-cols-1 gap-6 lg:hidden">
             {DEPARTMENTS.map((dept) => (
               <div
                 key={dept.id}
-                className="overflow-hidden rounded-2xl border border-white/10 bg-[#03061A]"
+                className="mobile-dept-card overflow-hidden rounded-2xl border border-white/10 bg-[#03061A]"
               >
-                <div className="flex h-52 items-center justify-center bg-white p-6">
+                <div className="flex h-52 items-center justify-center overflow-hidden bg-white p-6">
                   <Image
                     src={DEPT_IMAGES[dept.id]}
                     alt={dept.name}
                     width={320}
                     height={220}
-                    className="max-h-full w-auto object-contain"
+                    className="mobile-dept-img max-h-full w-auto object-contain will-change-transform"
                   />
                 </div>
                 <div className="p-6">

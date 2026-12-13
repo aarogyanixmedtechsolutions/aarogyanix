@@ -4,7 +4,7 @@ import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { gsap } from "@/lib/gsap";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
 
 const LEFT_CALLOUTS = [
   {
@@ -46,6 +46,8 @@ export function CinematicSpotlight() {
     ).matches;
     if (prefersReducedMotion || !sectionRef.current) return;
 
+    const mm = gsap.matchMedia();
+
     const ctx = gsap.context(() => {
       if (deviceRef.current) {
         gsap.fromTo(
@@ -66,36 +68,63 @@ export function CinematicSpotlight() {
         );
       }
 
-      gsap.from(".spotlight-left", {
-        x: -36,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.14,
-        ease: "power3.out",
-        clearProps: "transform",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 62%",
-          once: true,
-        },
+      mm.add("(min-width: 1024px)", () => {
+        gsap.from(".spotlight-left", {
+          x: -36,
+          opacity: 0,
+          duration: 0.75,
+          stagger: 0.14,
+          ease: "power3.out",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 62%",
+            once: true,
+          },
+        });
+
+        gsap.from(".spotlight-right", {
+          x: 36,
+          opacity: 0,
+          duration: 0.75,
+          stagger: 0.14,
+          ease: "power3.out",
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 62%",
+            once: true,
+          },
+        });
       });
 
-      gsap.from(".spotlight-right", {
-        x: 36,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.14,
-        ease: "power3.out",
-        clearProps: "transform",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 62%",
+      mm.add("(max-width: 1023px)", () => {
+        const cards = gsap.utils.toArray<HTMLElement>(
+          ".spotlight-left, .spotlight-right",
+          sectionRef.current
+        );
+        gsap.set(cards, { y: 28, opacity: 0, scale: 0.96 });
+        ScrollTrigger.batch(cards, {
+          start: "top 88%",
           once: true,
-        },
+          onEnter: (batch) =>
+            gsap.to(batch, {
+              y: 0,
+              opacity: 1,
+              scale: 1,
+              duration: 0.6,
+              stagger: 0.1,
+              ease: "power3.out",
+              clearProps: "transform",
+            }),
+        });
       });
     }, sectionRef);
 
-    return () => ctx.revert();
+    return () => {
+      mm.revert();
+      ctx.revert();
+    };
   }, []);
 
   return (
