@@ -8,6 +8,7 @@ import { getDepartmentById } from "@/data/departments";
 import { Badge } from "@/components/ui/Badge";
 import { ProductCard } from "@/components/products/ProductCard";
 import { ProductDetailQuoteButton } from "@/components/products/ProductDetailQuoteButton";
+import { ProductSpecTabs } from "@/components/products/ProductSpecTabs";
 
 export function generateStaticParams() {
   return PRODUCTS.map((p) => ({ slug: p.slug }));
@@ -30,12 +31,12 @@ export default async function ProductDetailPage({
   return (
     <div>
       {/* Comen-style Clean Split Product Hero */}
-      <section className="bg-[#03061A] clinical-grid-bg py-14 lg:py-20 border-b border-white/10">
+      <section className="bg-[#090B10] clinical-grid-bg py-12 lg:py-20 border-b border-white/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-slate-400">
             <Link href="/products" className="inline-flex items-center gap-1.5 hover:text-[#FF6600]">
               <ArrowLeft className="h-3.5 w-3.5" />
-              Equipment Catalog
+              Products
             </Link>
             {dept && (
               <>
@@ -143,21 +144,10 @@ export default async function ProductDetailPage({
             <h2 className="mt-2 font-display text-2xl font-bold text-slate-900 sm:text-3xl">
               Technical Specifications
             </h2>
-            <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-              <dl className="divide-y divide-slate-100">
-                {Object.entries(product.specifications).map(([key, val]) => (
-                  <div
-                    key={key}
-                    className="grid grid-cols-1 gap-2 px-6 py-4 sm:grid-cols-3 sm:gap-4"
-                  >
-                    <dt className="text-sm font-semibold text-slate-900">{key}</dt>
-                    <dd className="text-sm leading-relaxed text-slate-700 sm:col-span-2">
-                      {val}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+            <ProductSpecTabs
+              specifications={product.specifications}
+              modelSpecs={product.modelSpecs}
+            />
 
             {product.discrepancies && product.discrepancies.length > 0 && (
               <div className="mt-6 rounded-2xl border border-amber-300 bg-amber-50 p-5">

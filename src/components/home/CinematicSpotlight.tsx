@@ -177,7 +177,7 @@ export function CinematicSpotlight() {
               <Tilt3DCard maxTilt={8} className="rounded-3xl">
                 <div className="relative flex h-[280px] w-full flex-col items-center justify-center rounded-3xl border border-white/25 bg-gradient-to-b from-white to-slate-100 p-5 shadow-[0_28px_80px_rgba(255,102,0,0.16)] sm:h-[340px] sm:p-6 lg:h-[440px]">
                   <Link
-                    href="/products/v8"
+                    href="/products/v6-v8"
                     className="absolute right-3.5 top-3.5 z-10 inline-flex items-center gap-1.5 rounded-full bg-[#090B10] px-3.5 py-1.5 font-mono text-xs font-medium text-white shadow-lg transition-colors hover:bg-[#FF6600]"
                   >
                     Full Specs

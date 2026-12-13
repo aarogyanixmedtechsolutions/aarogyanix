@@ -184,11 +184,34 @@ export default function ContactPage() {
                 </div>
                 <div className="flex items-center gap-3">
                   <Image src="/whatsapp.svg" alt="WhatsApp" width={20} height={20} />
-                  <span>Direct WhatsApp Biomedical Desk</span>
+                  <a
+                    href="https://wa.me/919978385284"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-white hover:text-[#FF6600]"
+                  >
+                    WhatsApp: +91 99783 85284
+                  </a>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Image src="/linkedin.svg" alt="LinkedIn" width={20} height={20} />
+                  <a
+                    href="https://www.linkedin.com/company/aarogyanix/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-white hover:text-[#FF6600]"
+                  >
+                    LinkedIn: AarogyaNIX MedTech Solutions
+                  </a>
                 </div>
                 <div className="flex items-center gap-3">
                   <Image src="/mobile.svg" alt="Phone" width={20} height={20} />
-                  <span>Hospital Sales &amp; Service Support</span>
+                  <a
+                    href="tel:+919978385284"
+                    className="hover:text-[#FF6600]"
+                  >
+                    +91 99783 85284 (Sales &amp; Service)
+                  </a>
                 </div>
                 <div className="flex items-center gap-3">
                   <Image src="/location.svg" alt="Location" width={20} height={20} />

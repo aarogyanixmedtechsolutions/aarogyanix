@@ -17,7 +17,7 @@ const HERO_SYSTEMS = [
     title: "V8 ICU Ventilator",
     metric: "≥ 210 L/min • 18.5\" Detachable",
     image: "/images/models/v8.webp",
-    href: "/products/v8",
+    href: "/products/v6-v8",
   },
   {
     id: "ax900",
@@ -33,7 +33,7 @@ const HERO_SYSTEMS = [
     title: "K18 Pro Monitor",
     metric: "27 ARR • 12 Plug-in Modules",
     image: "/images/models/k18-pro.webp",
-    href: "/products/k18-pro",
+    href: "/products/k-pro-series",
   },
   {
     id: "bq80",
@@ -41,7 +41,7 @@ const HERO_SYSTEMS = [
     title: "BQ80 Radiant Warmer",
     metric: "4-in-1 ResusCare • 45 µW/cm²/nm",
     image: "/images/models/bq80.webp",
-    href: "/products/bq80",
+    href: "/products/bq80-bq20",
   },
 ];
 
@@ -172,7 +172,7 @@ export function HeroSection() {
 
           <div className="hero-fade mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
             <Button href="/products" variant="cyan" className="w-full justify-center px-6 py-3 text-sm sm:w-auto sm:text-base">
-              Explore Equipment
+              Explore Products
               <ArrowRight className="h-4 w-4" />
             </Button>
             <Button

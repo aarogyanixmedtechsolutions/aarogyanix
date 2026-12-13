@@ -5,7 +5,7 @@ import { ShieldCheck, Award, Activity } from "lucide-react";
 export const metadata = {
   title: "About & Compliance | AarogyaNIX MedTech Solutions",
   description:
-    "About AarogyaNIX MedTech Solutions, regulatory compliance (CE 1639, CE 0598, CE 0197, EN 1789), and biomedical engineering support.",
+    "About AarogyaNIX MedTech Solutions, regulatory compliance (CE Certified, ISO 13485, EN 1789), and biomedical engineering support.",
 };
 
 export default function AboutPage() {
@@ -28,8 +28,8 @@ export default function AboutPage() {
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-slate-300">
                 Portfolio systems carry international certifications including CE
-                1639, CE 0598, CE 0197, EN 1789 ambulance transport certification,
-                and IP34/IP44/IP68 ingress protection ratings.
+                compliance, ISO 13485 quality standards, EN 1789 ambulance transport
+                certification, and IP34/IP44/IP68 ingress protection ratings.
               </p>
             </div>
 

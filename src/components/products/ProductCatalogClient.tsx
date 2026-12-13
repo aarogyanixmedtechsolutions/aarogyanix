@@ -1,15 +1,26 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Search } from "lucide-react";
 import { DEPARTMENTS } from "@/data/departments";
 import { PRODUCTS } from "@/data/products";
 import { ProductCard } from "@/components/products/ProductCard";
 
 export function ProductCatalogClient() {
+  const searchParams = useSearchParams();
+  const initialCategory = searchParams.get("category") ?? "all";
   const [selectedDept, setSelectedDept] = useState<string>("all");
-  const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
   const [query, setQuery] = useState("");
+
+  useEffect(() => {
+    const cat = searchParams.get("category");
+    if (cat) {
+      setSelectedDept("all");
+      setSelectedCategory(cat);
+    }
+  }, [searchParams]);
 
   const categories = useMemo(() => {
     const base =

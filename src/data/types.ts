@@ -18,6 +18,11 @@ export interface ProductFeature {
   detail: string;
 }
 
+export interface ProductModelSpec {
+  model: string;
+  specifications: Record<string, string>;
+}
+
 export interface ProductItem {
   id: string;
   slug: string;
@@ -31,6 +36,7 @@ export interface ProductItem {
   keyMetrics: { label: string; value: string }[];
   features?: ProductFeature[];
   specifications: Record<string, string>;
+  modelSpecs?: ProductModelSpec[];
   certifications?: string[];
   discrepancies?: string[];
 }

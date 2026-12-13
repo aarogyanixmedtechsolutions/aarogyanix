@@ -6,9 +6,8 @@ import { Button } from "@/components/ui/Button";
 import { useQuoteDrawer } from "@/components/products/QuoteDrawer";
 
 const CERTIFICATIONS = [
-  "CE 1639",
-  "CE 0598",
-  "CE 0197",
+  "CE Certified",
+  "ISO 13485",
   "EN 1789 Ambulance",
   "EN 794-3",
   "Red Dot 2021",

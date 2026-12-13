@@ -30,14 +30,18 @@ export function Footer() {
             </p>
             <div className="mt-5 flex items-center gap-3">
               <a
-                href="/contact"
+                href="https://wa.me/919978385284"
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="WhatsApp"
                 className="rounded-lg border border-slate-200 bg-white p-2 shadow-sm transition-colors hover:border-[#FF6600]"
               >
                 <Image src="/whatsapp.svg" alt="WhatsApp" width={18} height={18} />
               </a>
               <a
-                href="/contact"
+                href="https://www.linkedin.com/company/aarogyanix/"
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="LinkedIn"
                 className="rounded-lg border border-slate-200 bg-white p-2 shadow-sm transition-colors hover:border-[#000066]"
               >
@@ -78,7 +82,7 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
                 <Link href="/products" className="text-slate-600 hover:text-[#FF6600]">
-                  Full Equipment Catalog
+                  All Products
                 </Link>
               </li>
               <li>
@@ -115,7 +119,14 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-2.5">
                 <Image src="/mobile.svg" alt="Phone" width={16} height={16} />
-                <span>Hospital Sales &amp; Biomedical Support</span>
+                <a
+                  href="https://wa.me/919978385284"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-[#000066] hover:text-[#FF6600]"
+                >
+                  +91 99783 85284
+                </a>
               </li>
               <li className="flex items-center gap-2.5">
                 <Image src="/location.svg" alt="Location" width={16} height={16} />
@@ -128,7 +139,7 @@ export function Footer() {
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-200 pt-8 text-xs text-slate-500 sm:flex-row">
           <p>© {new Date().getFullYear()} AarogyaNIX MedTech Solutions. All rights reserved.</p>
           <p className="font-mono text-slate-600">
-            COMEN Authorized Clinical Portfolio • CE 1639 / CE 0598 / CE 0197 / EN 1789
+            COMEN Authorized Clinical Portfolio • CE Certified &amp; EN 1789 Compliant
           </p>
         </div>
       </div>
