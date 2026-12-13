@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+:root {
+  --primary: #000066;
+  --accent-orange: #ff6600;
+  --navy-950: #03061a;
+  --navy-900: #070d2e;
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-accent-orange: var(--accent-orange);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-rajdhani), var(--font-geist-sans), sans-serif;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: #03061a;
+  color: #f8fafc;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.clinical-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.light-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 102, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 102, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}

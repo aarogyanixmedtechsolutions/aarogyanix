@@ -1,0 +1,201 @@
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { DEPARTMENTS } from "@/data/departments";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+
+const DEPT_IMAGES: Record<string, string> = {
+  "monitoring-diagnostics": "/images/products/k-pro-series.webp",
+  nicu: "/images/products/bq80.webp",
+  ot: "/images/products/ax-series-a7.webp",
+  icu: "/images/products/v8-v5-v2-v3.webp",
+};
+
+export function DepartmentShowcase() {
+  const trackRef = useRef<HTMLElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion || !trackRef.current) return;
+
+    const mm = gsap.matchMedia();
+
+    mm.add("(min-width: 1024px)", () => {
+      ScrollTrigger.create({
+        trigger: trackRef.current,
+        start: "top top",
+        end: "bottom bottom",
+        scrub: true,
+        onUpdate: (self) => {
+          const idx = Math.min(
+            DEPARTMENTS.length - 1,
+            Math.floor(self.progress * DEPARTMENTS.length)
+          );
+          setActiveIndex((prev) => (prev === idx ? prev : idx));
+        },
+      });
+    });
+
+    return () => mm.revert();
+  }, []);
+
+  const activeDept = DEPARTMENTS[activeIndex];
+
+  return (
+    <section
+      ref={trackRef}
+      id="departments-showcase"
+      className="relative bg-[#0B1126] border-t border-white/10 lg:h-[260vh]"
+    >
+      <div className="lg:sticky lg:top-0 lg:flex lg:h-screen lg:items-center py-16 lg:py-0">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+            <SectionHeading
+              eyebrow="Scroll-Scrubbed Clinical Tour"
+              title="Four Integrated Hospital Departments"
+              subtitle="Scroll to step through AarogyaNIX's complete hospital architecture."
+              theme="dark"
+            />
+            <span className="hidden font-mono text-xs text-[#00D4FF] lg:inline-block">
+              0{activeIndex + 1} / 0{DEPARTMENTS.length}
+            </span>
+          </div>
+
+          {/* Desktop Interactive Split */}
+          <div className="mt-10 hidden grid-cols-12 gap-8 lg:grid">
+            <div className="col-span-5 space-y-3">
+              {DEPARTMENTS.map((dept, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <button
+                    key={dept.id}
+                    type="button"
+                    onClick={() => setActiveIndex(idx)}
+                    className={`w-full rounded-2xl border p-5 text-left transition-all duration-300 cursor-pointer ${
+                      isActive
+                        ? "border-[#00D4FF]/70 bg-[#040712] shadow-[0_12px_36px_rgba(0,212,255,0.12)]"
+                        : "border-white/10 bg-white/[0.02] opacity-60 hover:opacity-90"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-xs font-bold text-[#00D4FF]">
+                        {dept.code}
+                      </span>
+                      <span className="font-mono text-[11px] text-slate-400">
+                        {dept.groups.length} Systems
+                      </span>
+                    </div>
+                    <h3 className="mt-2 font-display text-xl font-bold text-white">
+                      {dept.name}
+                    </h3>
+                    <p className="mt-1 text-xs text-slate-400 line-clamp-1">
+                      {dept.tagline}
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="col-span-7">
+              <div className="grid h-full grid-cols-12 overflow-hidden rounded-3xl border border-white/15 bg-[#040712]">
+                <div className="relative col-span-6 flex items-center justify-center overflow-hidden bg-white p-8">
+                  {DEPARTMENTS.map((dept, idx) => (
+                    <Image
+                      key={dept.id}
+                      src={DEPT_IMAGES[dept.id]}
+                      alt={dept.name}
+                      width={440}
+                      height={440}
+                      className={`absolute inset-0 m-auto max-h-[360px] w-auto object-contain p-6 transition-all duration-500 ease-out will-change-transform ${
+                        idx === activeIndex
+                          ? "opacity-100 scale-100"
+                          : "opacity-0 scale-95 pointer-events-none"
+                      }`}
+                    />
+                  ))}
+                </div>
+
+                <div className="col-span-6 flex flex-col justify-between p-8">
+                  <div>
+                    <span className="font-mono text-xs uppercase tracking-widest text-[#00D4FF]">
+                      Department {activeDept.code}
+                    </span>
+                    <h3 className="mt-2 font-display text-3xl font-bold text-white">
+                      {activeDept.shortName}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-slate-300">
+                      {activeDept.description}
+                    </p>
+
+                    <ul className="mt-6 space-y-2.5 border-t border-white/10 pt-5">
+                      {activeDept.highlights.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2.5 text-xs text-slate-200"
+                        >
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="mt-6 border-t border-white/10 pt-5">
+                    <Link
+                      href={`/departments/${activeDept.slug}`}
+                      className="inline-flex items-center gap-2 rounded-lg bg-[#00D4FF] px-5 py-2.5 text-sm font-semibold text-[#040712] hover:bg-[#38E0FF]"
+                    >
+                      Explore {activeDept.shortName}
+                      <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Mobile Clean Stacked Cards */}
+          <div className="mt-10 grid grid-cols-1 gap-6 lg:hidden">
+            {DEPARTMENTS.map((dept) => (
+              <div
+                key={dept.id}
+                className="overflow-hidden rounded-2xl border border-white/10 bg-[#040712]"
+              >
+                <div className="flex h-52 items-center justify-center bg-white p-6">
+                  <Image
+                    src={DEPT_IMAGES[dept.id]}
+                    alt={dept.name}
+                    width={320}
+                    height={220}
+                    className="max-h-full w-auto object-contain"
+                  />
+                </div>
+                <div className="p-6">
+                  <span className="font-mono text-xs text-[#00D4FF]">{dept.code}</span>
+                  <h3 className="mt-1 font-display text-2xl font-bold text-white">
+                    {dept.name}
+                  </h3>
+                  <p className="mt-2 text-sm text-slate-300">{dept.description}</p>
+                  <Link
+                    href={`/departments/${dept.slug}`}
+                    className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#00D4FF]"
+                  >
+                    Explore {dept.shortName}
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
