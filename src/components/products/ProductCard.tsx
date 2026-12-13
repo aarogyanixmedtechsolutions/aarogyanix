@@ -11,23 +11,34 @@ import { useQuoteDrawer } from "@/components/products/QuoteDrawer";
 export function ProductCard({ product }: { product: ProductItem }) {
   const { openQuote } = useQuoteDrawer();
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    const card = e.currentTarget;
+  const updateTilt = (clientX: number, clientY: number, card: HTMLElement) => {
     const rect = card.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    card.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg) translateY(-4px)`;
+    const x = (clientX - rect.left) / rect.width - 0.5;
+    const y = (clientY - rect.top) / rect.height - 0.5;
+    card.style.transform = `perspective(900px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-4px)`;
   };
 
-  const handleMouseLeave = (e: React.MouseEvent<HTMLElement>) => {
+  const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    updateTilt(e.clientX, e.clientY, e.currentTarget);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent<HTMLElement>) => {
+    if (e.touches[0]) {
+      updateTilt(e.touches[0].clientX, e.touches[0].clientY, e.currentTarget);
+    }
+  };
+
+  const handleReset = (e: React.SyntheticEvent<HTMLElement>) => {
     e.currentTarget.style.transform = "";
   };
 
   return (
     <article
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="equipment-card group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_4px_24px_rgba(15,23,42,0.04)] transition-all duration-300 will-change-transform hover:border-[#000066]/40 hover:shadow-[0_24px_52px_rgba(0,0,102,0.12)]"
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handleReset}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleReset}
+      className="equipment-card group flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/80 bg-white/85 backdrop-blur-xl shadow-[0_8px_30px_rgba(15,23,42,0.06)] transition-all duration-300 will-change-transform hover:border-[#FF6600]/45 hover:shadow-[0_24px_52px_rgba(15,23,42,0.12)]"
     >
       <div>
         <Link

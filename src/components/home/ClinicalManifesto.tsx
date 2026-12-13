@@ -21,15 +21,16 @@ export function ClinicalManifesto() {
         ".manifesto-word",
         sectionRef.current
       );
-      gsap.set(wordEls, { opacity: 0.14 });
+      gsap.set(wordEls, { opacity: 0.16, rotateX: 22, transformPerspective: 800 });
       gsap.to(wordEls, {
         opacity: 1,
+        rotateX: 0,
         stagger: 0.05,
         ease: "none",
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: "top 80%",
-          end: "bottom 55%",
+          start: "top 82%",
+          end: "bottom 58%",
           scrub: true,
         },
       });
@@ -41,13 +42,13 @@ export function ClinicalManifesto() {
   return (
     <section
       ref={sectionRef}
-      className="relative bg-[#03061A] py-20 lg:py-32 border-t border-white/10"
+      className="relative bg-[#090B10] py-14 sm:py-20 lg:py-28 border-t border-white/10"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <p className="mb-6 font-mono text-xs uppercase tracking-[0.25em] text-[#FF6600]">
+        <p className="mb-4 font-mono text-xs uppercase tracking-[0.25em] text-[#FF6600] sm:mb-6">
           Clinical Philosophy
         </p>
-        <p className="font-display text-3xl font-bold leading-[1.18] tracking-tight text-white sm:text-4xl lg:text-5xl">
+        <p className="font-display text-2xl font-bold leading-[1.2] tracking-tight text-white sm:text-4xl lg:text-5xl">
           {words.map((word, idx) => (
             <span key={`${word}-${idx}`} className="manifesto-word inline-block mr-[0.28em]">
               {word}

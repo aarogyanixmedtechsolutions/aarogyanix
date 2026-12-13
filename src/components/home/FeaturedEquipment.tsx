@@ -20,14 +20,15 @@ export function FeaturedEquipment() {
 
     const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray<HTMLElement>(".equipment-card", sectionRef.current);
-      gsap.set(cards, { y: 28, opacity: 0 });
+      gsap.set(cards, { y: 28, opacity: 0, rotateX: 12, transformPerspective: 950 });
       ScrollTrigger.batch(cards, {
-        start: "top 85%",
+        start: "top 86%",
         once: true,
         onEnter: (batch) =>
           gsap.to(batch, {
             y: 0,
             opacity: 1,
+            rotateX: 0,
             duration: 0.65,
             stagger: 0.08,
             ease: "power2.out",
@@ -42,7 +43,7 @@ export function FeaturedEquipment() {
   return (
     <section
       ref={sectionRef}
-      className="bg-[#F8FAFC] light-grid-bg py-20 lg:py-28 text-slate-900"
+      className="bg-[#F8FAFC] light-grid-bg py-14 sm:py-20 lg:py-28 text-slate-900"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">

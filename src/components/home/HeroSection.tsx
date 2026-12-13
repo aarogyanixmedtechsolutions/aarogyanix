@@ -7,6 +7,7 @@ import { Activity, ArrowRight, ShieldCheck } from "lucide-react";
 import { gsap } from "@/lib/gsap";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
+import { Tilt3DCard } from "@/components/ui/Tilt3DCard";
 import { useQuoteDrawer } from "@/components/products/QuoteDrawer";
 
 const HERO_SYSTEMS = [
@@ -86,17 +87,23 @@ export function HeroSection() {
       });
 
       if (stageRef.current) {
-        gsap.to(stageRef.current, {
-          y: -36,
-          scale: 0.97,
-          ease: "none",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top top",
-            end: "bottom top",
-            scrub: true,
-          },
-        });
+        gsap.fromTo(
+          stageRef.current,
+          { rotateX: 8, rotateY: -6, transformPerspective: 1100 },
+          {
+            rotateX: -4,
+            rotateY: 4,
+            y: -28,
+            scale: 0.97,
+            ease: "none",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top top",
+              end: "bottom top",
+              scrub: true,
+            },
+          }
+        );
       }
 
       const wave = sectionRef.current?.querySelector(
@@ -123,22 +130,22 @@ export function HeroSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-[#03061A] clinical-grid-bg pt-14 pb-20 lg:pt-20 lg:pb-28"
+      className="relative overflow-hidden bg-[#090B10] clinical-grid-bg pt-8 pb-14 sm:pt-12 sm:pb-20 lg:pt-20 lg:pb-28"
     >
-      {/* Shader-inspired Aurora Orbs */}
-      <div className="aurora-orb-1 pointer-events-none absolute -top-36 right-[-5%] h-[560px] w-[560px] rounded-full bg-[#000066]/50 blur-[140px]" />
-      <div className="aurora-orb-2 pointer-events-none absolute -bottom-36 -left-24 h-[460px] w-[460px] rounded-full bg-[#FF6600]/20 blur-[130px]" />
+      {/* Subtle Ambient Orbs (reduced blue, warm orange + slate glow) */}
+      <div className="aurora-orb-1 pointer-events-none absolute -top-36 right-[-10%] h-[420px] w-[420px] rounded-full bg-[#FF6600]/14 blur-[140px] lg:h-[520px] lg:w-[520px]" />
+      <div className="aurora-orb-2 pointer-events-none absolute -bottom-36 -left-24 h-[380px] w-[380px] rounded-full bg-[#000066]/25 blur-[130px] lg:h-[460px] lg:w-[460px]" />
 
-      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-4 sm:gap-12 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="lg:col-span-6">
           <div className="hero-fade">
             <Badge variant="cyan">
               <ShieldCheck className="h-3.5 w-3.5" />
-              CE &amp; EN 1789 Certified Critical Care Portfolio
+              CE &amp; EN 1789 Certified Critical Care
             </Badge>
           </div>
 
-          <h1 className="mt-6 font-display text-4xl font-bold leading-[1.02] tracking-tight text-white sm:text-5xl lg:text-6xl">
+          <h1 className="mt-5 font-display text-[2.25rem] font-bold leading-[1.03] tracking-tight text-white sm:mt-6 sm:text-5xl lg:text-6xl">
             <span className="block overflow-hidden">
               <span className="hero-mask-line block">Precision Engineering</span>
             </span>
@@ -155,7 +162,7 @@ export function HeroSection() {
             </span>
           </h1>
 
-          <p className="hero-fade mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+          <p className="hero-fade mt-4 max-w-xl text-sm leading-relaxed text-slate-300 sm:mt-6 sm:text-lg">
             Integrated hospital ecosystems across{" "}
             <span className="font-medium text-white">
               Patient Monitoring, NICU, Operating Theatres, and ICU
@@ -163,29 +170,29 @@ export function HeroSection() {
             —backed by 38 verified COMEN technical documents and HL7 interoperability.
           </p>
 
-          <div className="hero-fade mt-8 flex flex-wrap items-center gap-4">
-            <Button href="/products" variant="cyan" className="px-6 py-3 text-base">
+          <div className="hero-fade mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+            <Button href="/products" variant="cyan" className="w-full justify-center px-6 py-3 text-sm sm:w-auto sm:text-base">
               Explore Equipment
               <ArrowRight className="h-4 w-4" />
             </Button>
             <Button
               onClick={() => openQuote()}
               variant="outline-dark"
-              className="px-6 py-3 text-base"
+              className="w-full justify-center px-6 py-3 text-sm sm:w-auto sm:text-base"
             >
               Request Hospital Quote
             </Button>
           </div>
 
-          <div className="hero-fade mt-10 rounded-xl border border-white/10 bg-[#070D2E]/70 p-4 backdrop-blur-md">
-            <div className="mb-1.5 flex items-center justify-between font-mono text-[11px] text-slate-400">
+          <div className="hero-fade glass-panel mt-7 rounded-2xl p-3.5 sm:mt-10 sm:p-4">
+            <div className="mb-1.5 flex items-center justify-between font-mono text-[10px] text-slate-400 sm:text-[11px]">
               <span className="inline-flex items-center gap-1.5">
                 <Activity className="h-3.5 w-3.5 text-[#FF6600]" />
                 ECG II • TELEMETRY STREAM
               </span>
               <span className="text-emerald-400">HR 68 BPM • SpO2 99%</span>
             </div>
-            <svg viewBox="0 0 360 46" className="h-10 w-full overflow-visible" aria-hidden="true">
+            <svg viewBox="0 0 360 46" className="h-9 w-full overflow-visible sm:h-10" aria-hidden="true">
               <path
                 className="ecg-wave-path"
                 d="M0 26 L45 26 L55 20 L63 26 L75 26 L82 32 L90 6 L98 40 L106 26 L122 26 L132 18 L144 26 L195 26 L205 20 L213 26 L225 26 L232 32 L240 6 L248 40 L256 26 L272 26 L282 18 L294 26 L360 26"
@@ -199,74 +206,76 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Scroll-scrubbed 3D-perspective Product Stage */}
+        {/* Interactive 3D Glass Product Stage */}
         <div
           ref={stageRef}
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
-          className="hero-fade lg:col-span-6"
+          className="hero-fade perspective-stage lg:col-span-6"
         >
-          <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-b from-white/[0.08] to-white/[0.02] p-5 shadow-[0_32px_90px_rgba(0,0,0,0.65)] backdrop-blur-xl">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#FF6600]">
-                  {current.label} Flagship System
-                </p>
-                <h2 className="font-display text-xl font-bold text-white">
-                  {current.title}
-                </h2>
-              </div>
-              <Link
-                href={current.href}
-                className="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 font-mono text-xs text-white transition-colors hover:border-[#FF6600] hover:text-[#FF6600]"
-              >
-                View Specs →
-              </Link>
-            </div>
-
-            <div className="relative my-4 flex h-[320px] sm:h-[380px] items-center justify-center overflow-hidden rounded-2xl bg-white p-6">
-              {HERO_SYSTEMS.map((sys, idx) => (
-                <Image
-                  key={sys.id}
-                  src={sys.image}
-                  alt={sys.title}
-                  width={540}
-                  height={420}
-                  priority={idx === 0}
-                  className={`absolute inset-0 m-auto max-h-[85%] w-auto object-contain p-4 transition-all duration-500 ease-out will-change-transform ${
-                    idx === activeIdx
-                      ? "opacity-100 scale-100"
-                      : "opacity-0 scale-95 pointer-events-none"
-                  }`}
-                />
-              ))}
-              <span className="absolute bottom-3 left-3 z-10 rounded-full bg-[#03061A]/90 px-3 py-1 font-mono text-[11px] text-[#FF6600]">
-                {current.metric}
-              </span>
-            </div>
-
-            <div className="grid grid-cols-4 gap-2">
-              {HERO_SYSTEMS.map((sys, idx) => (
-                <button
-                  key={sys.id}
-                  type="button"
-                  onClick={() => setActiveIdx(idx)}
-                  className={`rounded-xl border px-3 py-2 text-left transition-all cursor-pointer ${
-                    idx === activeIdx
-                      ? "border-[#FF6600] bg-[#FF6600]/15 text-white"
-                      : "border-white/10 bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white"
-                  }`}
+          <Tilt3DCard maxTilt={6} className="rounded-3xl">
+            <div className="glass-panel relative overflow-hidden rounded-3xl p-4 sm:p-5">
+              <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#FF6600]">
+                    {current.label} Flagship System
+                  </p>
+                  <h2 className="font-display text-lg font-bold text-white sm:text-xl">
+                    {current.title}
+                  </h2>
+                </div>
+                <Link
+                  href={current.href}
+                  className="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 font-mono text-[11px] text-white transition-colors hover:border-[#FF6600] hover:text-[#FF6600] sm:text-xs"
                 >
-                  <span className="block font-mono text-[10px] text-[#FF6600]">
-                    {sys.label}
-                  </span>
-                  <span className="block truncate text-xs font-semibold">
-                    {sys.title.split(" ")[0]}
-                  </span>
-                </button>
-              ))}
+                  View Specs →
+                </Link>
+              </div>
+
+              <div className="relative my-3.5 flex h-[250px] items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-b from-white to-slate-100 p-4 shadow-inner sm:my-4 sm:h-[360px] sm:p-6">
+                {HERO_SYSTEMS.map((sys, idx) => (
+                  <Image
+                    key={sys.id}
+                    src={sys.image}
+                    alt={sys.title}
+                    width={540}
+                    height={420}
+                    priority={idx === 0}
+                    className={`animate-float-3d absolute inset-0 m-auto max-h-[84%] w-auto object-contain p-3 transition-all duration-500 ease-out will-change-transform sm:p-4 ${
+                      idx === activeIdx
+                        ? "opacity-100 scale-100"
+                        : "opacity-0 scale-95 pointer-events-none"
+                    }`}
+                  />
+                ))}
+                <span className="absolute bottom-2.5 left-2.5 z-10 rounded-full border border-white/15 bg-[#090B10]/85 px-2.5 py-1 font-mono text-[10px] text-[#FF6600] backdrop-blur-md sm:bottom-3 sm:left-3 sm:px-3 sm:text-[11px]">
+                  {current.metric}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                {HERO_SYSTEMS.map((sys, idx) => (
+                  <button
+                    key={sys.id}
+                    type="button"
+                    onClick={() => setActiveIdx(idx)}
+                    className={`rounded-xl border px-3 py-2 text-left transition-all cursor-pointer ${
+                      idx === activeIdx
+                        ? "border-[#FF6600] bg-[#FF6600]/15 text-white shadow-[0_0_20px_rgba(255,102,0,0.2)]"
+                        : "border-white/10 bg-white/[0.04] text-slate-400 hover:bg-white/10 hover:text-white"
+                    }`}
+                  >
+                    <span className="block font-mono text-[10px] text-[#FF6600]">
+                      {sys.label}
+                    </span>
+                    <span className="block truncate text-xs font-semibold">
+                      {sys.title.split(" ")[0]}
+                    </span>
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
+          </Tilt3DCard>
         </div>
       </div>
     </section>

@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { Tilt3DCard } from "@/components/ui/Tilt3DCard";
 
 const LEFT_CALLOUTS = [
   {
@@ -52,10 +53,12 @@ export function CinematicSpotlight() {
       if (deviceRef.current) {
         gsap.fromTo(
           deviceRef.current,
-          { scale: 0.78, y: 48, opacity: 0.4 },
+          { scale: 0.82, y: 40, rotateX: 14, rotateY: -8, opacity: 0.45, transformPerspective: 1100 },
           {
             scale: 1,
             y: 0,
+            rotateX: 0,
+            rotateY: 0,
             opacity: 1,
             ease: "none",
             scrollTrigger: {
@@ -103,7 +106,7 @@ export function CinematicSpotlight() {
           ".spotlight-left, .spotlight-right",
           sectionRef.current
         );
-        gsap.set(cards, { y: 28, opacity: 0, scale: 0.96 });
+        gsap.set(cards, { y: 28, opacity: 0, scale: 0.95, rotateX: 16, transformPerspective: 900 });
         ScrollTrigger.batch(cards, {
           start: "top 88%",
           once: true,
@@ -112,7 +115,8 @@ export function CinematicSpotlight() {
               y: 0,
               opacity: 1,
               scale: 1,
-              duration: 0.6,
+              rotateX: 0,
+              duration: 0.65,
               stagger: 0.1,
               ease: "power3.out",
               clearProps: "transform",
@@ -130,86 +134,85 @@ export function CinematicSpotlight() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-gradient-to-b from-[#03061A] via-[#070D2E] to-[#03061A] py-20 lg:py-28 border-t border-white/10"
+      className="relative overflow-hidden bg-gradient-to-b from-[#090B10] via-[#0E121B] to-[#090B10] py-14 sm:py-20 lg:py-28 border-t border-white/10"
     >
-      <div className="pointer-events-none absolute inset-0 clinical-grid-bg opacity-70" />
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF6600]/15 blur-[140px]" />
+      <div className="pointer-events-none absolute inset-0 clinical-grid-bg opacity-65" />
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF6600]/12 blur-[140px] lg:h-[520px] lg:w-[520px]" />
 
       <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 text-center lg:mb-12">
+        <div className="mb-8 text-center sm:mb-10 lg:mb-12">
           <p className="font-mono text-xs uppercase tracking-[0.25em] text-[#FF6600]">
             Hardware Spotlight • V8 ICU Ventilator
           </p>
-          <h2 className="mt-2 font-display text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
+          <h2 className="mt-2 font-display text-2xl font-bold text-white sm:text-4xl lg:text-5xl">
             Engineered Inside &amp; Out
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-center gap-4 sm:gap-6 lg:grid-cols-12">
           {/* Left Callouts */}
-          <div className="order-2 space-y-4 lg:order-1 lg:col-span-3">
+          <div className="order-2 space-y-3.5 sm:space-y-4 lg:order-1 lg:col-span-3">
             {LEFT_CALLOUTS.map((c) => (
-              <div
-                key={c.id}
-                className="spotlight-left rounded-2xl border border-white/15 bg-[#03061A]/85 p-5 backdrop-blur-xl shadow-2xl"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-display text-sm font-bold text-white">
-                    {c.title}
-                  </span>
-                  <span className="shrink-0 font-mono text-xs font-semibold text-[#FF6600]">
-                    {c.metric}
-                  </span>
+              <Tilt3DCard key={c.id} maxTilt={6} className="spotlight-left rounded-2xl">
+                <div className="glass-panel rounded-2xl p-4 sm:p-5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-display text-sm font-bold text-white">
+                      {c.title}
+                    </span>
+                    <span className="shrink-0 font-mono text-xs font-semibold text-[#FF6600]">
+                      {c.metric}
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+                    {c.detail}
+                  </p>
                 </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
-                  {c.detail}
-                </p>
-              </div>
+              </Tilt3DCard>
             ))}
           </div>
 
-          {/* Center Scrub-Zoomed Hardware Stage */}
-          <div className="order-1 flex justify-center lg:order-2 lg:col-span-6">
-            <div
-              ref={deviceRef}
-              className="relative flex h-[340px] w-full max-w-md flex-col items-center justify-center rounded-3xl border border-white/20 bg-white p-6 shadow-[0_32px_90px_rgba(0,212,255,0.2)] will-change-transform lg:h-[440px]"
-            >
-              <Link
-                href="/products/v8"
-                className="absolute right-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full bg-[#000066] px-3.5 py-1.5 font-mono text-xs font-medium text-white shadow-lg hover:bg-[#000088]"
-              >
-                Full Specs
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-              <Image
-                src="/images/models/v8.webp"
-                alt="COMEN V8 ICU Ventilator"
-                width={500}
-                height={460}
-                className="max-h-[88%] w-auto object-contain"
-              />
+          {/* Center Scrub-Zoomed 3D Hardware Stage */}
+          <div className="order-1 perspective-stage flex justify-center lg:order-2 lg:col-span-6">
+            <div ref={deviceRef} className="w-full max-w-md will-change-transform">
+              <Tilt3DCard maxTilt={8} className="rounded-3xl">
+                <div className="relative flex h-[280px] w-full flex-col items-center justify-center rounded-3xl border border-white/25 bg-gradient-to-b from-white to-slate-100 p-5 shadow-[0_28px_80px_rgba(255,102,0,0.16)] sm:h-[340px] sm:p-6 lg:h-[440px]">
+                  <Link
+                    href="/products/v8"
+                    className="absolute right-3.5 top-3.5 z-10 inline-flex items-center gap-1.5 rounded-full bg-[#090B10] px-3.5 py-1.5 font-mono text-xs font-medium text-white shadow-lg transition-colors hover:bg-[#FF6600]"
+                  >
+                    Full Specs
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                  <Image
+                    src="/images/models/v8.webp"
+                    alt="COMEN V8 ICU Ventilator"
+                    width={500}
+                    height={460}
+                    className="animate-float-3d max-h-[86%] w-auto object-contain"
+                  />
+                </div>
+              </Tilt3DCard>
             </div>
           </div>
 
           {/* Right Callouts */}
-          <div className="order-3 space-y-4 lg:col-span-3">
+          <div className="order-3 space-y-3.5 sm:space-y-4 lg:col-span-3">
             {RIGHT_CALLOUTS.map((c) => (
-              <div
-                key={c.id}
-                className="spotlight-right rounded-2xl border border-white/15 bg-[#03061A]/85 p-5 backdrop-blur-xl shadow-2xl"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-display text-sm font-bold text-white">
-                    {c.title}
-                  </span>
-                  <span className="shrink-0 font-mono text-xs font-semibold text-[#FF6600]">
-                    {c.metric}
-                  </span>
+              <Tilt3DCard key={c.id} maxTilt={6} className="spotlight-right rounded-2xl">
+                <div className="glass-panel rounded-2xl p-4 sm:p-5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-display text-sm font-bold text-white">
+                      {c.title}
+                    </span>
+                    <span className="shrink-0 font-mono text-xs font-semibold text-[#FF6600]">
+                      {c.metric}
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+                    {c.detail}
+                  </p>
                 </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
-                  {c.detail}
-                </p>
-              </div>
+              </Tilt3DCard>
             ))}
           </div>
         </div>
