@@ -52,7 +52,7 @@ export function DepartmentShowcase() {
     <section
       ref={trackRef}
       id="departments-showcase"
-      className="relative bg-[#0B1126] border-t border-white/10 lg:h-[260vh]"
+      className="relative bg-[#070D2E] border-t border-white/10 lg:h-[260vh]"
     >
       <div className="lg:sticky lg:top-0 lg:flex lg:h-screen lg:items-center py-16 lg:py-0">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -63,7 +63,7 @@ export function DepartmentShowcase() {
               subtitle="Scroll to step through AarogyaNIX's complete hospital architecture."
               theme="dark"
             />
-            <span className="hidden font-mono text-xs text-[#00D4FF] lg:inline-block">
+            <span className="hidden font-mono text-xs text-[#FF6600] lg:inline-block">
               0{activeIndex + 1} / 0{DEPARTMENTS.length}
             </span>
           </div>
@@ -80,12 +80,12 @@ export function DepartmentShowcase() {
                     onClick={() => setActiveIndex(idx)}
                     className={`w-full rounded-2xl border p-5 text-left transition-all duration-300 cursor-pointer ${
                       isActive
-                        ? "border-[#00D4FF]/70 bg-[#040712] shadow-[0_12px_36px_rgba(0,212,255,0.12)]"
+                        ? "border-[#FF6600]/70 bg-[#03061A] shadow-[0_12px_36px_rgba(0,212,255,0.12)]"
                         : "border-white/10 bg-white/[0.02] opacity-60 hover:opacity-90"
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs font-bold text-[#00D4FF]">
+                      <span className="font-mono text-xs font-bold text-[#FF6600]">
                         {dept.code}
                       </span>
                       <span className="font-mono text-[11px] text-slate-400">
@@ -104,7 +104,7 @@ export function DepartmentShowcase() {
             </div>
 
             <div className="col-span-7">
-              <div className="grid h-full grid-cols-12 overflow-hidden rounded-3xl border border-white/15 bg-[#040712]">
+              <div className="grid h-full grid-cols-12 overflow-hidden rounded-3xl border border-white/15 bg-[#03061A]">
                 <div className="relative col-span-6 flex items-center justify-center overflow-hidden bg-white p-8">
                   {DEPARTMENTS.map((dept, idx) => (
                     <Image
@@ -124,7 +124,7 @@ export function DepartmentShowcase() {
 
                 <div className="col-span-6 flex flex-col justify-between p-8">
                   <div>
-                    <span className="font-mono text-xs uppercase tracking-widest text-[#00D4FF]">
+                    <span className="font-mono text-xs uppercase tracking-widest text-[#FF6600]">
                       Department {activeDept.code}
                     </span>
                     <h3 className="mt-2 font-display text-3xl font-bold text-white">
@@ -150,7 +150,7 @@ export function DepartmentShowcase() {
                   <div className="mt-6 border-t border-white/10 pt-5">
                     <Link
                       href={`/departments/${activeDept.slug}`}
-                      className="inline-flex items-center gap-2 rounded-lg bg-[#00D4FF] px-5 py-2.5 text-sm font-semibold text-[#040712] hover:bg-[#38E0FF]"
+                      className="inline-flex items-center gap-2 rounded-lg bg-[#FF6600] px-5 py-2.5 text-sm font-semibold text-[#03061A] hover:bg-[#FF8533]"
                     >
                       Explore {activeDept.shortName}
                       <ArrowRight className="h-4 w-4" />
@@ -166,7 +166,7 @@ export function DepartmentShowcase() {
             {DEPARTMENTS.map((dept) => (
               <div
                 key={dept.id}
-                className="overflow-hidden rounded-2xl border border-white/10 bg-[#040712]"
+                className="overflow-hidden rounded-2xl border border-white/10 bg-[#03061A]"
               >
                 <div className="flex h-52 items-center justify-center bg-white p-6">
                   <Image
@@ -178,14 +178,14 @@ export function DepartmentShowcase() {
                   />
                 </div>
                 <div className="p-6">
-                  <span className="font-mono text-xs text-[#00D4FF]">{dept.code}</span>
+                  <span className="font-mono text-xs text-[#FF6600]">{dept.code}</span>
                   <h3 className="mt-1 font-display text-2xl font-bold text-white">
                     {dept.name}
                   </h3>
                   <p className="mt-2 text-sm text-slate-300">{dept.description}</p>
                   <Link
                     href={`/departments/${dept.slug}`}
-                    className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#00D4FF]"
+                    className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#FF6600]"
                   >
                     Explore {dept.shortName}
                     <ArrowRight className="h-4 w-4" />

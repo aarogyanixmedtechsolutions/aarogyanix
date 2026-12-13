@@ -6,16 +6,18 @@ interface ButtonProps {
   href?: string;
   onClick?: () => void;
   type?: "button" | "submit" | "reset";
-  variant?: "primary" | "cyan" | "outline-dark" | "outline-light";
+  variant?: "primary" | "cyan" | "orange" | "outline-dark" | "outline-light";
   className?: string;
 }
 
 const VARIANT_CLASSES: Record<NonNullable<ButtonProps["variant"]>, string> = {
   primary:
     "bg-[#000066] text-white hover:bg-[#000088] shadow-[0_8px_24px_rgba(0,0,102,0.28)]",
-  cyan: "bg-[#00D4FF] text-[#040712] hover:bg-[#38E0FF] font-semibold shadow-[0_8px_24px_rgba(0,212,255,0.25)]",
+  cyan: "bg-[#FF6600] text-white hover:bg-[#E65C00] font-semibold shadow-[0_8px_24px_rgba(255,102,0,0.3)]",
+  orange:
+    "bg-[#FF6600] text-white hover:bg-[#E65C00] font-semibold shadow-[0_8px_24px_rgba(255,102,0,0.3)]",
   "outline-dark":
-    "border border-white/20 bg-white/5 text-white hover:bg-white/10 hover:border-white/40",
+    "border border-white/25 bg-white/5 text-white hover:bg-white/10 hover:border-[#FF6600]/60",
   "outline-light":
     "border border-slate-300 bg-white text-slate-900 hover:border-[#000066] hover:text-[#000066]",
 };

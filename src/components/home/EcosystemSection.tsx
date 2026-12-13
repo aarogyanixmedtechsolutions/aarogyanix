@@ -79,7 +79,7 @@ export function EcosystemSection() {
   return (
     <section
       ref={sectionRef}
-      className="bg-[#040712] clinical-grid-bg py-20 lg:py-28 border-t border-white/10"
+      className="bg-[#03061A] clinical-grid-bg py-20 lg:py-28 border-t border-white/10"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
@@ -101,9 +101,9 @@ export function EcosystemSection() {
               fill
               className="parallax-suite object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#040712] via-[#040712]/25 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#03061A] via-[#03061A]/25 to-transparent" />
             <div className="absolute bottom-4 left-5">
-              <span className="font-mono text-[11px] uppercase tracking-widest text-[#00D4FF]">
+              <span className="font-mono text-[11px] uppercase tracking-widest text-[#FF6600]">
                 Turnkey Suite 01
               </span>
               <p className="font-display text-xl font-bold text-white">
@@ -119,7 +119,7 @@ export function EcosystemSection() {
               fill
               className="parallax-suite object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#040712] via-[#040712]/25 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#03061A] via-[#03061A]/25 to-transparent" />
             <div className="absolute bottom-4 left-5">
               <span className="font-mono text-[11px] uppercase tracking-widest text-emerald-400">
                 Turnkey Suite 02
@@ -137,10 +137,10 @@ export function EcosystemSection() {
             return (
               <div
                 key={node.title}
-                className="eco-node relative rounded-2xl border border-white/10 bg-[#0B1126]/80 p-6 backdrop-blur-md"
+                className="eco-node relative rounded-2xl border border-white/10 bg-[#070D2E]/80 p-6 backdrop-blur-md"
               >
                 <div className="flex items-center justify-between">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#00D4FF]/10 text-[#00D4FF]">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FF6600]/10 text-[#FF6600]">
                     <Icon className="h-5 w-5" />
                   </div>
                   <span className="font-mono text-xs text-slate-500">

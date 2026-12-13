@@ -18,11 +18,11 @@ export function TrustCtaSection() {
   const { openQuote } = useQuoteDrawer();
 
   return (
-    <section className="bg-gradient-to-br from-[#000066] via-[#040712] to-[#0B1126] py-20 lg:py-24 border-t border-white/10">
+    <section className="bg-gradient-to-br from-[#000066] via-[#03061A] to-[#070D2E] py-20 lg:py-24 border-t border-white/10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#00D4FF]">
+            <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#FF6600]">
               Turnkey Hospital Procurement
             </p>
             <h2 className="mt-3 font-display text-3xl font-bold text-white sm:text-4xl">

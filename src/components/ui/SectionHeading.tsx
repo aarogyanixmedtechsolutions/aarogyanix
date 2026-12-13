@@ -20,7 +20,7 @@ export function SectionHeading({
     <div className={isCenter ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
       <p
         className={`mb-3 font-mono text-xs uppercase tracking-[0.22em] ${
-          theme === "dark" ? "text-[#00D4FF]" : "text-[#000066]"
+          theme === "dark" ? "text-[#FF6600]" : "text-[#000066]"
         }`}
       >
         {eyebrow}

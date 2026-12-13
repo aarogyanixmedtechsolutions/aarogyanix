@@ -72,7 +72,7 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       <div
         ref={progressRef}
         aria-hidden="true"
-        className="fixed top-0 left-0 right-0 z-50 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-[#00D4FF] to-emerald-400 pointer-events-none will-change-transform"
+        className="fixed top-0 left-0 right-0 z-50 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#000066] via-[#2563EB] to-[#FF6600] pointer-events-none will-change-transform"
       />
       {children}
     </>

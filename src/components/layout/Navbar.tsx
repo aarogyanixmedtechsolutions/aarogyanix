@@ -159,7 +159,7 @@ export function Navbar() {
             onClick={() => openQuote()}
             className="inline-flex items-center gap-2 rounded-lg bg-[#000066] px-4 py-2 text-sm font-semibold text-white shadow-[0_6px_20px_rgba(0,0,102,0.22)] transition-all hover:bg-[#000088] cursor-pointer"
           >
-            <span className="h-2 w-2 rounded-full bg-[#00D4FF] animate-pulse" />
+            <span className="h-2 w-2 rounded-full bg-[#FF6600] animate-pulse" />
             Request Quote
           </button>
         </div>

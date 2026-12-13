@@ -101,14 +101,14 @@ export function CinematicSpotlight() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-gradient-to-b from-[#040712] via-[#0B1126] to-[#040712] py-20 lg:py-28 border-t border-white/10"
+      className="relative overflow-hidden bg-gradient-to-b from-[#03061A] via-[#070D2E] to-[#03061A] py-20 lg:py-28 border-t border-white/10"
     >
       <div className="pointer-events-none absolute inset-0 clinical-grid-bg opacity-70" />
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#00D4FF]/15 blur-[140px]" />
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF6600]/15 blur-[140px]" />
 
       <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-10 text-center lg:mb-12">
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-[#00D4FF]">
+          <p className="font-mono text-xs uppercase tracking-[0.25em] text-[#FF6600]">
             Hardware Spotlight • V8 ICU Ventilator
           </p>
           <h2 className="mt-2 font-display text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
@@ -122,13 +122,13 @@ export function CinematicSpotlight() {
             {LEFT_CALLOUTS.map((c) => (
               <div
                 key={c.id}
-                className="spotlight-left rounded-2xl border border-white/15 bg-[#040712]/85 p-5 backdrop-blur-xl shadow-2xl"
+                className="spotlight-left rounded-2xl border border-white/15 bg-[#03061A]/85 p-5 backdrop-blur-xl shadow-2xl"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-display text-sm font-bold text-white">
                     {c.title}
                   </span>
-                  <span className="shrink-0 font-mono text-xs font-semibold text-[#00D4FF]">
+                  <span className="shrink-0 font-mono text-xs font-semibold text-[#FF6600]">
                     {c.metric}
                   </span>
                 </div>
@@ -167,13 +167,13 @@ export function CinematicSpotlight() {
             {RIGHT_CALLOUTS.map((c) => (
               <div
                 key={c.id}
-                className="spotlight-right rounded-2xl border border-white/15 bg-[#040712]/85 p-5 backdrop-blur-xl shadow-2xl"
+                className="spotlight-right rounded-2xl border border-white/15 bg-[#03061A]/85 p-5 backdrop-blur-xl shadow-2xl"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-display text-sm font-bold text-white">
                     {c.title}
                   </span>
-                  <span className="shrink-0 font-mono text-xs font-semibold text-[#00D4FF]">
+                  <span className="shrink-0 font-mono text-xs font-semibold text-[#FF6600]">
                     {c.metric}
                   </span>
                 </div>

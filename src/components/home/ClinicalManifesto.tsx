@@ -41,10 +41,10 @@ export function ClinicalManifesto() {
   return (
     <section
       ref={sectionRef}
-      className="relative bg-[#040712] py-20 lg:py-32 border-t border-white/10"
+      className="relative bg-[#03061A] py-20 lg:py-32 border-t border-white/10"
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <p className="mb-6 font-mono text-xs uppercase tracking-[0.25em] text-[#00D4FF]">
+        <p className="mb-6 font-mono text-xs uppercase tracking-[0.25em] text-[#FF6600]">
           Clinical Philosophy
         </p>
         <p className="font-display text-3xl font-bold leading-[1.18] tracking-tight text-white sm:text-4xl lg:text-5xl">

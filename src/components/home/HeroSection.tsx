@@ -123,11 +123,11 @@ export function HeroSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-[#040712] clinical-grid-bg pt-14 pb-20 lg:pt-20 lg:pb-28"
+      className="relative overflow-hidden bg-[#03061A] clinical-grid-bg pt-14 pb-20 lg:pt-20 lg:pb-28"
     >
       {/* Shader-inspired Aurora Orbs */}
       <div className="aurora-orb-1 pointer-events-none absolute -top-36 right-[-5%] h-[560px] w-[560px] rounded-full bg-[#000066]/50 blur-[140px]" />
-      <div className="aurora-orb-2 pointer-events-none absolute -bottom-36 -left-24 h-[460px] w-[460px] rounded-full bg-[#00D4FF]/20 blur-[130px]" />
+      <div className="aurora-orb-2 pointer-events-none absolute -bottom-36 -left-24 h-[460px] w-[460px] rounded-full bg-[#FF6600]/20 blur-[130px]" />
 
       <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="lg:col-span-6">
@@ -145,7 +145,7 @@ export function HeroSection() {
             <span className="block overflow-hidden">
               <span className="hero-mask-line block">
                 for Every{" "}
-                <span className="bg-gradient-to-r from-[#00D4FF] to-emerald-400 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#FF6600] to-amber-400 bg-clip-text text-transparent">
                   Critical Breath
                 </span>
               </span>
@@ -177,10 +177,10 @@ export function HeroSection() {
             </Button>
           </div>
 
-          <div className="hero-fade mt-10 rounded-xl border border-white/10 bg-[#0B1126]/70 p-4 backdrop-blur-md">
+          <div className="hero-fade mt-10 rounded-xl border border-white/10 bg-[#070D2E]/70 p-4 backdrop-blur-md">
             <div className="mb-1.5 flex items-center justify-between font-mono text-[11px] text-slate-400">
               <span className="inline-flex items-center gap-1.5">
-                <Activity className="h-3.5 w-3.5 text-[#00D4FF]" />
+                <Activity className="h-3.5 w-3.5 text-[#FF6600]" />
                 ECG II • TELEMETRY STREAM
               </span>
               <span className="text-emerald-400">HR 68 BPM • SpO2 99%</span>
@@ -190,7 +190,7 @@ export function HeroSection() {
                 className="ecg-wave-path"
                 d="M0 26 L45 26 L55 20 L63 26 L75 26 L82 32 L90 6 L98 40 L106 26 L122 26 L132 18 L144 26 L195 26 L205 20 L213 26 L225 26 L232 32 L240 6 L248 40 L256 26 L272 26 L282 18 L294 26 L360 26"
                 fill="none"
-                stroke="#00D4FF"
+                stroke="#FF6600"
                 strokeWidth="1.8"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -209,7 +209,7 @@ export function HeroSection() {
           <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-b from-white/[0.08] to-white/[0.02] p-5 shadow-[0_32px_90px_rgba(0,0,0,0.65)] backdrop-blur-xl">
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#00D4FF]">
+                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#FF6600]">
                   {current.label} Flagship System
                 </p>
                 <h2 className="font-display text-xl font-bold text-white">
@@ -218,7 +218,7 @@ export function HeroSection() {
               </div>
               <Link
                 href={current.href}
-                className="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 font-mono text-xs text-white transition-colors hover:border-[#00D4FF] hover:text-[#00D4FF]"
+                className="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 font-mono text-xs text-white transition-colors hover:border-[#FF6600] hover:text-[#FF6600]"
               >
                 View Specs →
               </Link>
@@ -240,7 +240,7 @@ export function HeroSection() {
                   }`}
                 />
               ))}
-              <span className="absolute bottom-3 left-3 z-10 rounded-full bg-[#040712]/90 px-3 py-1 font-mono text-[11px] text-[#00D4FF]">
+              <span className="absolute bottom-3 left-3 z-10 rounded-full bg-[#03061A]/90 px-3 py-1 font-mono text-[11px] text-[#FF6600]">
                 {current.metric}
               </span>
             </div>
@@ -253,11 +253,11 @@ export function HeroSection() {
                   onClick={() => setActiveIdx(idx)}
                   className={`rounded-xl border px-3 py-2 text-left transition-all cursor-pointer ${
                     idx === activeIdx
-                      ? "border-[#00D4FF] bg-[#00D4FF]/15 text-white"
+                      ? "border-[#FF6600] bg-[#FF6600]/15 text-white"
                       : "border-white/10 bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white"
                   }`}
                 >
-                  <span className="block font-mono text-[10px] text-[#00D4FF]">
+                  <span className="block font-mono text-[10px] text-[#FF6600]">
                     {sys.label}
                   </span>
                   <span className="block truncate text-xs font-semibold">

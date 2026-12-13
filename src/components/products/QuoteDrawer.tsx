@@ -1,7 +1,9 @@
 "use client";
 
 import React, { createContext, useContext, useState } from "react";
-import { X, Send, CheckCircle2 } from "lucide-react";
+import { X, Send, CheckCircle2, Mail } from "lucide-react";
+
+const PRIMARY_EMAIL = "aarogyanixmedtechsolutions@gmail.com";
 
 interface QuoteContextValue {
   openQuote: (productName?: string) => void;
@@ -24,6 +26,7 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [notes, setNotes] = useState("");
+  const [mailtoHref, setMailtoHref] = useState("");
 
   const openQuote = (productName?: string) => {
     setSelectedProduct(productName ?? "");
@@ -33,7 +36,21 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const subject = encodeURIComponent(
+      `Hospital Quote Request: ${selectedProduct || "Medical Equipment"} — ${hospital}`
+    );
+    const body = encodeURIComponent(
+      `Equipment / Model: ${selectedProduct || "General Inquiry"}\n` +
+        `Hospital / Clinic: ${hospital}\n` +
+        `Contact Name: ${contactName}\n` +
+        `Phone / WhatsApp: ${phone}\n` +
+        `Email: ${email || "N/A"}\n` +
+        `Notes:\n${notes || "N/A"}`
+    );
+    const href = `mailto:${PRIMARY_EMAIL}?subject=${subject}&body=${body}`;
+    setMailtoHref(href);
     setSubmitted(true);
+    window.location.href = href;
   };
 
   return (
@@ -46,10 +63,10 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
           aria-modal="true"
           aria-label="Request Hospital Quote"
         >
-          <div className="relative flex h-full w-full max-w-md flex-col border-l border-white/10 bg-[#0B1126] p-6 text-white shadow-2xl overflow-y-auto">
+          <div className="relative flex h-full w-full max-w-md flex-col border-l border-white/10 bg-[#03061A] p-6 text-white shadow-2xl overflow-y-auto">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <div>
-                <p className="font-mono text-xs uppercase tracking-widest text-[#00D4FF]">
+                <p className="font-mono text-xs uppercase tracking-widest text-[#FF6600]">
                   Hospital Procurement RFQ
                 </p>
                 <h3 className="font-display text-2xl font-bold">Request a Quote</h3>
@@ -68,23 +85,37 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
               <div className="my-auto py-12 text-center">
                 <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-400" />
                 <h4 className="mt-4 font-display text-2xl font-bold">
-                  RFQ Logged Successfully
+                  Quote Ready to Send
                 </h4>
                 <p className="mt-2 text-sm text-slate-300">
-                  Our biomedical engineering & sales team will respond with technical
-                  datasheets and pricing for{" "}
+                  Your quote request for{" "}
                   <span className="font-semibold text-white">
                     {selectedProduct || "your selected equipment"}
                   </span>{" "}
-                  within 24 hours.
+                  is addressed to{" "}
+                  <span className="font-mono text-xs text-[#FF6600]">
+                    {PRIMARY_EMAIL}
+                  </span>
+                  .
                 </p>
-                <button
-                  type="button"
-                  onClick={() => setIsOpen(false)}
-                  className="mt-6 rounded-lg bg-[#00D4FF] px-5 py-2.5 text-sm font-semibold text-[#040712] hover:bg-[#38E0FF] cursor-pointer"
-                >
-                  Done
-                </button>
+                <div className="mt-6 flex flex-col gap-3">
+                  {mailtoHref && (
+                    <a
+                      href={mailtoHref}
+                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#FF6600] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#E65C00]"
+                    >
+                      <Mail className="h-4 w-4" />
+                      Open Email Client
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setIsOpen(false)}
+                    className="rounded-lg border border-white/15 px-5 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/5 cursor-pointer"
+                  >
+                    Done
+                  </button>
+                </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="mt-6 flex flex-1 flex-col gap-4">
@@ -97,7 +128,7 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
                     value={selectedProduct}
                     onChange={(e) => setSelectedProduct(e.target.value)}
                     placeholder="e.g., V8 ICU Ventilator, AX-900, BQ80"
-                    className="w-full rounded-lg border border-white/15 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#00D4FF] focus:outline-none"
+                    className="w-full rounded-lg border border-white/15 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#FF6600] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -110,7 +141,7 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
                     value={hospital}
                     onChange={(e) => setHospital(e.target.value)}
                     placeholder="City Multi-Specialty Hospital"
-                    className="w-full rounded-lg border border-white/15 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#00D4FF] focus:outline-none"
+                    className="w-full rounded-lg border border-white/15 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#FF6600] focus:outline-none"
                   />
                 </div>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -124,7 +155,7 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
                       value={contactName}
                       onChange={(e) => setContactName(e.target.value)}
                       placeholder="Dr. / Biomedical Lead"
-                      className="w-full rounded-lg border border-white/15 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#00D4FF] focus:outline-none"
+                      className="w-full rounded-lg border border-white/15 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#FF6600] focus:outline-none"
                     />
                   </div>
                   <div>
@@ -137,7 +168,7 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+91 98XXX XXXXX"
-                      className="w-full rounded-lg border border-white/15 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#00D4FF] focus:outline-none"
+                      className="w-full rounded-lg border border-white/15 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#FF6600] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -150,7 +181,7 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="procurement@hospital.org"
-                    className="w-full rounded-lg border border-white/15 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#00D4FF] focus:outline-none"
+                    className="w-full rounded-lg border border-white/15 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#FF6600] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -162,16 +193,21 @@ export function QuoteProvider({ children }: { children: React.ReactNode }) {
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="e.g., 10-bed ICU setup, turnkey OT quote, demo request..."
-                    className="w-full rounded-lg border border-white/15 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#00D4FF] focus:outline-none"
+                    className="w-full rounded-lg border border-white/15 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-[#FF6600] focus:outline-none"
                   />
                 </div>
 
+                <p className="text-[11px] text-slate-400">
+                  Dispatched directly to{" "}
+                  <span className="font-mono text-[#FF6600]">{PRIMARY_EMAIL}</span>
+                </p>
+
                 <button
                   type="submit"
-                  className="mt-auto inline-flex items-center justify-center gap-2 rounded-lg bg-[#00D4FF] px-5 py-3 text-sm font-semibold text-[#040712] hover:bg-[#38E0FF] cursor-pointer"
+                  className="mt-auto inline-flex items-center justify-center gap-2 rounded-lg bg-[#FF6600] px-5 py-3 text-sm font-semibold text-white hover:bg-[#E65C00] cursor-pointer"
                 >
                   <Send className="h-4 w-4" />
-                  Submit Quote Request
+                  Send Quote Request
                 </button>
               </form>
             )}
