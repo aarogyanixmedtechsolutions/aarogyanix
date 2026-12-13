@@ -159,9 +159,7 @@ export const PRODUCTS: ProductItem[] = [
       "Performance": "10 kg weight, 5h battery, 20–2200 ml tidal volume, up to 210 L/min turbine",
       "Tools": "IntelliSynTec, ATRC, Dynamic Pulmonary View, P-V Tool, Weaning Indication, autoclavable valves"
     },
-    "certifications": [
-      "CE Certified",
-      "Red Dot 2021"
+    "certifications": [      "Red Dot 2021"
     ]
   },
   {
@@ -197,9 +195,7 @@ export const PRODUCTS: ProductItem[] = [
       "Modes": "P-A/C, P-SIMV, CPAP/PSV, DuoVent, APRV, PRVC-SIMV, PSV-S/T, HFNC",
       "Durability": "0.75 m drop test, EN 1789 certified, IP24 (V1 brochure) / IP34 (V1 Pro Master Cat.)"
     },
-    "certifications": [
-      "CE Certified",
-      "EN 1789"
+    "certifications": [      "EN 1789"
     ],
     "discrepancies": [
       "Ingress Protection: V1 Brochure (V1.2, 2021) specifies IP24; 2026 Master Catalogue (p. 85) specifies IP34 for V1/V1 Pro."
@@ -415,9 +411,7 @@ export const PRODUCTS: ProductItem[] = [
       "Circuit Leakage": "< 65 ml/min, PPSU autoclavable circuit with CO2 bypass",
       "Modes": "VCV, PCV, PRVC, SIMV-VC, SIMV-PC, SIMV-PRVC, CPAP/PSV, PSVPro, Manual, ACGO"
     },
-    "certifications": [
-      "CE Certified"
-    ]
+    "certifications": [    ]
   },
   {
     "id": "ax800-ax700",
@@ -451,9 +445,7 @@ export const PRODUCTS: ProductItem[] = [
       "Breathing Circuit": "Integrated PPSU autoclavable circuit, <65 ml/min leakage, CO2 bypass",
       "Flow Control": "Electronic fresh gas flow control with backlit indicator"
     },
-    "certifications": [
-      "CE Certified"
-    ],
+    "certifications": [    ],
     "modelSpecs": [
       {
         "model": "AX-800",
@@ -506,9 +498,7 @@ export const PRODUCTS: ProductItem[] = [
       "Performance": "5 ml min TV, NORGREN digital proportional valve, 7% dual flow sensor",
       "Breathing Circuit": "PPSU 134°C autoclavable, <65 ml/min leakage, one-hand CO2 canister"
     },
-    "certifications": [
-      "CE Certified"
-    ]
+    "certifications": [    ]
   },
   {
     "id": "ax-400-500",
@@ -625,9 +615,7 @@ export const PRODUCTS: ProductItem[] = [
       "Advanced Modules": "AG, RM, Masimo Rainbow SET, PiCCO, ProAQT, SedLine, EEG/aEEG, NMT, Masimo O3, BIS, ICG, C.O.",
       "Connectivity": "STAR8800, HIS/LIS/PACS/EMR via HL7, KLink, K1 docking"
     },
-    "certifications": [
-      "CE Certified"
-    ],
+    "certifications": [    ],
     "modelSpecs": [
       {
         "model": "K18 Pro",
@@ -960,9 +948,7 @@ export const PRODUCTS: ProductItem[] = [
       "Monitoring": "FHR signal strength indicator, twins cross-channel verification, auto fetal scoring",
       "Battery & Storage": ">2h Li-ion battery, 60h real-time waveform review, USB/SD upgrade"
     },
-    "certifications": [
-      "CE Certified"
-    ],
+    "certifications": [    ],
     "modelSpecs": [
       {
         "model": "C11",
@@ -1152,9 +1138,7 @@ export const PRODUCTS: ProductItem[] = [
       "Monitoring": "5-lead ECG standard (1-button 12-lead ECG interface); optional SpO2, TEMP, EtCO2, IBP",
       "Connectivity": "WiFi / Wired to STAR8800 CMS & HIS via HL7, IP44"
     },
-    "certifications": [
-      "CE Certified"
-    ],
+    "certifications": [    ],
     "featured": true
   },
   {
@@ -1207,9 +1191,7 @@ export const PRODUCTS: ProductItem[] = [
       "Ingress Protection": "IP44, EN 1789 certified",
       "Monitoring": "5-lead ECG standard; optional SpO2, NIBP, PR, EtCO2"
     },
-    "certifications": [
-      "CE Certified",
-      "EN 1789"
+    "certifications": [      "EN 1789"
     ]
   },
   {
@@ -1571,9 +1553,7 @@ export const PRODUCTS: ProductItem[] = [
       "Phototherapy": "CREE LED 430–490 nm, up to 45 µW/cm²/nm, >50,000 hrs",
       "Ergonomics": "10.4\" auto-brightness touch, hands-free alarm silence, 0–12° electric tilt, X-ray cassette, electronic scale"
     },
-    "certifications": [
-      "CE Certified"
-    ],
+    "certifications": [    ],
     "modelSpecs": [
       {
         "model": "BQ80",
@@ -1639,9 +1619,7 @@ export const PRODUCTS: ProductItem[] = [
       "Oxygen": "Servo O2 supply with patented two-point calibration (21%/100%, ±2% precision)",
       "Monitoring": "12.1-inch touch, ExNeo®, Adap-DSP®, Masimo SpO2, 50 mm thermal recorder"
     },
-    "certifications": [
-      "CE Certified"
-    ],
+    "certifications": [    ],
     "modelSpecs": [
       {
         "model": "B8 / B6",
